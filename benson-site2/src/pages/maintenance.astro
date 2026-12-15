@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site.js';
+const plans = [
+  { name: 'Basic', for: 'Only for sites we create', price: 0, items: ['Monthly backups', 'Security software', '$50/hr for content changes or redesign work'] },
+  { name: 'Professional', for: 'Standard business websites', price: 125, items: ['Weekly backups', 'Offsite backup storage', 'Core, theme and plugin updates', 'Uptime monitoring', 'Security monitoring', 'Google Analytics', '$35/hr for complex changes or redesign work'] },
+  { name: 'Advanced', for: 'Multisite or e-commerce sites', price: 300, items: ['Everything in Professional', 'Database optimization', 'Malware scans', 'Monthly content changes', '$35/hr for complex changes or redesign work'] },
+];
+---
+<Base title="Support & Maintenance">
+  <section class="wrap">
+    <h1>Protect your site with professional support</h1>
+    <p>We perform critical monthly maintenance tailored to your website. These are our 2026–2027 rates.</p>
+    <p><a href={site.terms}>Please read the maintenance terms and conditions (PDF)</a></p>
+    <div class="cols">
+      {plans.map((p) => (
+        <article>
+          <h2>{p.name}</h2>
+          <p>{p.for}</p>
+          <p class="price">${p.price} <small>per year</small></p>
+          <ul>{p.items.map((i) => <li>{i}</li>)}</ul>
+          <a class="btn" href="/contact-us/">Get started</a>
+        </article>
+      ))}
+    </div>
+  </section>
+</Base>

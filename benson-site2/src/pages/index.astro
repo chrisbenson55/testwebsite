@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+const services = [
+  ['Beautiful websites', 'We create custom, professional websites to meet your specific needs. We specialize in WordPress, for low cost and easy updates that keep your operating costs to a minimum.'],
+  ['Technology consulting', 'We can help you research IT solutions, develop a cost/benefit analysis, and acquire and implement solutions that meet your business needs.'],
+  ['Website support and maintenance', 'Optional scheduled backups, software updates and ongoing support for your website or other IT needs, customized to your needs and budget.', '/maintenance/'],
+  ['Website hosting', 'State of the art hosting through our hosting partners, with performance, security and reliability at a fraction of what others charge.', '/website-hosting/'],
+];
+---
+<Base title="IT Services for Small Business">
+  <section class="hero hero-image">
+    <div class="wrap">
+      <h1>Affordable, custom websites. No ongoing commitments.</h1>
+      <p>Go from concept to a new website in less time than ever before.</p>
+      <a class="btn" href="/contact-us/">Get started</a>
+    </div>
+  </section>
+  <section class="wrap">
+    <h2>What we do</h2>
+    <p>Technology assistance tailored to your needs.</p>
+    <dl class="rows">
+      {services.map(([name, text, href]) => (
+        <div><dt>{name}</dt><dd>{text} {href && <a href={href}>See {name.toLowerCase()} pricing</a>}</dd></div>
+      ))}
+    </dl>
+  </section>
+</Base>

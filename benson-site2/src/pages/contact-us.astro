@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site.js';
+---
+<Base title="Contact Us" cta={false}>
+  <section class="wrap prose">
+    <h1>Contact us</h1>
+    <p>Call us to talk about your website or IT needs. There’s no cost or obligation to get started.</p>
+    <p class="price"><a href={`tel:${site.tel}`}>{site.phone}</a></p>
+    <address>{site.address[0]}<br />{site.address[1]}</address>
+    {site.formEndpoint && (
+      <form action={site.formEndpoint} method="post">
+        <label>Name <input name="name" autocomplete="name" required /></label>
+        <label>Email <input type="email" name="email" autocomplete="email" required /></label>
+        <label>How can we help? <textarea name="message" rows="5" required></textarea></label>
+        <button class="btn">Send message</button>
+      </form>
+    )}
+  </section>
+</Base>

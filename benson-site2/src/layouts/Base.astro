@@ -1,0 +1,40 @@
+---
+import { site } from '../site.js';
+import '../styles/global.css';
+const { title, description = 'A small midwestern company helping small businesses leverage technology for a competitive advantage.', cta = true } = Astro.props;
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} – {site.name}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href={site.logo} />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Source+Sans+3:wght@400;600&display=swap" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to main content</a>
+    <header class="wrap top">
+      <a class="brand" href="/"><img src={site.logo} alt="" width="56" height="56" /><span>{site.name}</span></a>
+      <nav aria-label="Main">
+        {site.nav.map(([label, href]) => <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    {cta && (
+      <section class="band">
+        <div class="wrap">
+          <h2>Ready for action?</h2>
+          <p>We’re available to talk at your convenience about how we can help with your company’s needs.</p>
+          <p class="actions"><a class="btn" href="/contact-us/">Let’s start</a> <a href={`tel:${site.tel}`}>{site.phone}</a></p>
+        </div>
+      </section>
+    )}
+    <footer class="wrap">
+      <address>{site.address[0]}<br />{site.address[1]}</address>
+      <p>Copyright {new Date().getFullYear()} {site.name} LLC</p>
+    </footer>
+  </body>
+</html>
